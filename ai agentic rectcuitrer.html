@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Select - Choose The Best & Management Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-violet-700 via-purple-600 to-orange-500 min-h-screen flex items-center justify-center p-6 text-slate-900">
+
+    <div class="max-w-2xl w-full bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-10 border border-purple-500/30 text-white relative overflow-hidden">
+        
+        <!-- Decorative Glow Effects -->
+        <div class="absolute -top-24 -right-24 w-56 h-56 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Portal Header with Logo -->
+        <div class="text-center mb-8 relative z-10 flex flex-col items-center">
+            <!-- Best Select Custom Logo Mark (Light / Glowing Effect in Lavender & Orange) -->
+            <div class="relative mb-3 group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-purple-400 to-orange-500 rounded-2xl blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                <div class="relative w-16 h-16 bg-gradient-to-br from-slate-800 to-slate-950 border border-purple-400/40 rounded-2xl flex items-center justify-center shadow-xl">
+                    <svg class="w-9 h-9 text-orange-400 drop-shadow-[0_0_10px_rgba(251,146,60,0.6)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <span class="text-xs font-bold tracking-[0.2em] text-purple-300 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Choose The Best Talent Portal</span>
+            <h1 class="text-4xl font-extrabold tracking-tight mt-3 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-lavender-300 to-orange-400">Best Select</h1>
+            <p class="text-xs text-slate-400 mt-1 font-medium"
+        <!-- Form View -->
+        <form id="recruitmentForm" class="space-y-5 relative z-10">
+            
+            <!-- Industry Classification Selection -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Select Industry Domain</label>
+                <select id="industryDomain" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition" onchange="filterJobRoles()">
+                    <option value="" class="bg-slate-900">-- Choose Industry Domain --</option>
+                    <option value="Information Technology (IT)" class="bg-slate-900">Information Technology (IT)</option>
+                    <option value="Banking & Financial Services" class="bg-slate-900">Banking & Financial Services</option>
+                    <option value="Investment & Wealth Management" class="bg-slate-900">Investment & Wealth Management</option>
+                    <option value="Insurance" class="bg-slate-900">Insurance</option>
+                    <option value="Accounting & Auditing" class="bg-slate-900">Accounting & Auditing</option>
+                    <option value="Consulting" class="bg-slate-900">Consulting</option>
+                    <option value="E-commerce & Online Retail" class="bg-slate-900">E-commerce & Online Retail</option>
+                    <option value="Retail & Consumer Goods" class="bg-slate-900">Retail & Consumer Goods</option>
+                    <option value="Manufacturing" class="bg-slate-900">Manufacturing</option>
+                    <option value="Automotive" class="bg-slate-900">Automotive</option>
+                    <option value="Healthcare & Hospitals" class="bg-slate-900">Healthcare & Hospitals</option>
+                    <option value="Pharmaceuticals & Biotechnology" class="bg-slate-900">Pharmaceuticals & Biotechnology</option>
+                    <option value="Education & EdTech" class="bg-slate-900">Education & EdTech</option>
+                    <option value="Telecommunications" class="bg-slate-900">Telecommunications</option>
+                    <option value="Media & Entertainment" class="bg-slate-900">Media & Entertainment</option>
+                    <option value="Advertising & Marketing" class="bg-slate-900">Advertising & Marketing</option>
+                    <option value="Public Relations & Communications" class="bg-slate-900">Public Relations & Communications</option>
+                    <option value="Real Estate & Construction" class="bg-slate-900">Real Estate & Construction</option>
+                    <option value="Travel & Tourism" class="bg-slate-900">Travel & Tourism</option>
+                    <option value="Hospitality & Hotels" class="bg-slate-900">Hospitality & Hotels</option>
+                    <option value="Logistics & Supply Chain" class="bg-slate-900">Logistics & Supply Chain</option>
+                    <option value="Aviation & Aerospace" class="bg-slate-900">Aviation & Aerospace</option>
+                    <option value="Shipping & Maritime" class="bg-slate-900">Shipping & Maritime</option>
+                    <option value="Energy & Oil & Gas" class="bg-slate-900">Energy & Oil & Gas</option>
+                    <option value="Renewable Energy" class="bg-slate-900">Renewable Energy</option>
+                    <option value="Government & Public Administration" class="bg-slate-900">Government & Public Administration</option>
+                    <option value="Legal Services" class="bg-slate-900">Legal Services</option>
+                    <option value="Agriculture & Agribusiness" class="bg-slate-900">Agriculture & Agribusiness</option>
+                    <option value="Food & Beverage" class="bg-slate-900">Food & Beverage</option>
+                    <option value="Fashion & Apparel" class="bg-slate-900">Fashion & Apparel</option>
+                    <option value="Chemicals & Materials" class="bg-slate-900">Chemicals & Materials</option>
+                    <option value="Digital Services" class="bg-slate-900">Digital Services</option>
+                    <option value="Cybersecurity" class="bg-slate-900">Cybersecurity</option>
+                    <option value="Data & Artificial Intelligence" class="bg-slate-900">Data & Artificial Intelligence</option>
+                </select>
+            </div>
+
+            <!-- Job Role Selection (Dynamically populated based on Industry Domain) -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Specific Job Role</label>
+                <select id="jobRole" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition">
+                    <option value="" class="bg-slate-900">-- Select Industry First --</option>
+                </select>
+            </div>
+
+            <!-- Years of Experience Selection (Complete History Included) -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Years of Experience</label>
+                <select id="experience" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition">
+                    <option value="" class="bg-slate-900">-- Select Years of Experience --</option>
+                    <option value="1 Year" class="bg-slate-900">1 Year</option>
+                    <option value="2 Years" class="bg-slate-900">2 Years</option>
+                    <option value="3 Years" class="bg-slate-900">3 Years</option>
+                    <option value="4 Years" class="bg-slate-900">4 Years</option>
+                    <option value="5 Years" class="bg-slate-900">5 Years</option>
+                    <option value="6 Years" class="bg-slate-900">6 Years</option>
+                    <option value="7 Years" class="bg-slate-900">7 Years</option>
+                    <option value="8 Years" class="bg-slate-900">8 Years</option>
+                    <option value="9 Years" class="bg-slate-900">9 Years</option>
+                    <option value="10 Years" class="bg-slate-900">10 Years</option>
+                    <option value="12 Years" class="bg-slate-900">12 Years</option>
+                    <option value="15 Years" class="bg-slate-900">15 Years</option>
+                    <option value="20+ Years" class="bg-slate-900">20+ Years</option>
+                </select>
+            </div>
+
+            <!-- Country & Location Selection -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Location / Country</label>
+                <select id="countrySelect" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition" onchange="toggleIndianOptions()">
+                    <option value="" class="bg-slate-900">-- Select Country --</option>
+                    <option value="India" class="bg-slate-900">India</option>
+                    <optgroup label="Global Countries" class="bg-slate-900 text-orange-400">
+                        <option value="Australia" class="bg-slate-900 text-white">Australia</option>
+                        <option value="Canada" class="bg-slate-900 text-white">Canada</option>
+                        <option value="China" class="bg-slate-900 text-white">China</option>
+                        <option value="France" class="bg-slate-900 text-white">France</option>
+                        <option value="Germany" class="bg-slate-900 text-white">Germany</option>
+                        <option value="Japan" class="bg-slate-900 text-white">Japan</option>
+                        <option value="United Kingdom" class="bg-slate-900 text-white">United Kingdom</option>
+                        <option value="United States" class="bg-slate-900 text-white">United States</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Hidden State Dropdown for India's 28 States & 8 UTs -->
+            <div id="indianStatesContainer" class="hidden">
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Select State / Union Territory (India)</label>
+                <select id="indianStateSelect" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition">
+                    <option value="" class="bg-slate-900">-- Select State / UT --</option>
+                    <optgroup label="States (28)" class="bg-slate-900 text-orange-400">
+                        <option value="Andhra Pradesh" class="bg-slate-900 text-white">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh" class="bg-slate-900 text-white">Arunachal Pradesh</option>
+                        <option value="Assam" class="bg-slate-900 text-white">Assam</option>
+                        <option value="Bihar" class="bg-slate-900 text-white">Bihar</option>
+                        <option value="Chhattisgarh" class="bg-slate-900 text-white">Chhattisgarh</option>
+                        <option value="Goa" class="bg-slate-900 text-white">Goa</option>
+                        <option value="Gujarat" class="bg-slate-900 text-white">Gujarat</option>
+                        <option value="Haryana" class="bg-slate-900 text-white">Haryana</option>
+                        <option value="Himachal Pradesh" class="bg-slate-900 text-white">Himachal Pradesh</option>
+                        <option value="Jharkhand" class="bg-slate-900 text-white">Jharkhand</option>
+                        <option value="Karnataka" class="bg-slate-900 text-white">Karnataka</option>
+                        <option value="Kerala" class="bg-slate-900 text-white">Kerala</option>
+                        <option value="Madhya Pradesh" class="bg-slate-900 text-white">Madhya Pradesh</option>
+                        <option value="Maharashtra" class="bg-slate-900 text-white">Maharashtra</option>
+                        <option value="Manipur" class="bg-slate-900 text-white">Manipur</option>
+                        <option value="Meghalaya" class="bg-slate-900 text-white">Meghalaya</option>
+                        <option value="Mizoram" class="bg-slate-900 text-white">Mizoram</option>
+                        <option value="Nagaland" class="bg-slate-900 text-white">Nagaland</option>
+                        <option value="Odisha" class="bg-slate-900 text-white">Odisha</option>
+                        <option value="Punjab" class="bg-slate-900 text-white">Punjab</option>
+                        <option value="Rajasthan" class="bg-slate-900 text-white">Rajasthan</option>
+                        <option value="Sikkim" class="bg-slate-900 text-white">Sikkim</option>
+                        <option value="Tamil Nadu" class="bg-slate-900 text-white">Tamil Nadu</option>
+                        <option value="Telangana" class="bg-slate-900 text-white">Telangana</option>
+                        <option value="Tripura" class="bg-slate-900 text-white">Tripura</option>
+                        <option value="Uttar Pradesh" class="bg-slate-900 text-white">Uttar Pradesh</option>
+                        <option value="Uttarakhand" class="bg-slate-900 text-white">Uttarakhand</option>
+                        <option value="West Bengal" class="bg-slate-900 text-white">West Bengal</option>
+                    </optgroup>
+                    <optgroup label="Union Territories (8)" class="bg-slate-900 text-orange-400">
+                        <option value="Andaman and Nicobar Islands" class="bg-slate-900 text-white">Andaman and Nicobar Islands</option>
+                        <option value="Chandigarh" class="bg-slate-900 text-white">Chandigarh</option>
+                        <option value="Dadra and Nagar Haveli and Daman and Diu" class="bg-slate-900 text-white">Dadra and Nagar Haveli and Daman and Diu</option>
+                        <option value="Delhi" class="bg-slate-900 text-white">Delhi</option>
+                        <option value="Jammu and Kashmir" class="bg-slate-900 text-white">Jammu and Kashmir</option>
+                        <option value="Ladakh" class="bg-slate-900 text-white">Ladakh</option>
+                        <option value="Lakshadweep" class="bg-slate-900 text-white">Lakshadweep</option>
+                        <option value="Puducherry" class="bg-slate-900 text-white">Puducherry</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Hidden Major Indian Cities Dropdown -->
+            <div id="indianCitiesContainer" class="hidden">
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Select Major City (India)</label>
+                <select id="indianCitySelect" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition">
+                    <option value="" class="bg-slate-900">-- Select Major City (Optional) --</option>
+                    <option value="Bengaluru" class="bg-slate-900">Bengaluru</option>
+                    <option value="Chennai" class="bg-slate-900">Chennai</option>
+                    <option value="Delhi / New Delhi" class="bg-slate-900">Delhi / New Delhi</option>
+                    <option value="Gurugram (Gurgaon)" class="bg-slate-900">Gurugram (Gurgaon)</option>
+                    <option value="Hyderabad" class="bg-slate-900">Hyderabad</option>
+                    <option value="Kolkata" class="bg-slate-900">Kolkata</option>
+                    <option value="Mumbai" class="bg-slate-900">Mumbai</option>
+                    <option value="Noida" class="bg-slate-900">Noida</option>
+                    <option value="Pune" class="bg-slate-900">Pune</option>
+                </select>
+            </div>
+
+           <!-- Degree Qualification & Specialization -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-orange-300 mb-1.5">Degree Qualification & Specialization</label>
+                <select id="degree" class="w-full p-3.5 bg-slate-800/80 border border-orange-500/30 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none text-white font-medium shadow-inner transition">
+                    <option value="" class="bg-slate-900">-- Select Degree & Specialization --</option>
+                    
+                    <!-- Associate Degrees -->
+                    <optgroup label="Associate" class="bg-slate-900 text-orange-400">
+                        <option value="AA - Arts" class="bg-slate-900 text-white">AA - Associate of Arts (General Studies / Humanities)</option>
+                        <option value="AA - Business" class="bg-slate-900 text-white">AA - Associate of Arts (Business Administration)</option>
+                        <option value="AS - Science" class="bg-slate-900 text-white">AS - Associate of Science (General Science / Math)</option>
+                        <option value="AS - IT" class="bg-slate-900 text-white">AS - Associate of Science (Information Technology)</option>
+                        <option value="AAS - Nursing" class="bg-slate-900 text-white">AAS - Associate of Applied Science (Nursing)</option>
+                        <option value="AAS - Engineering" class="bg-slate-900 text-white">AAS - Associate of Applied Science (Engineering Technology)</option>
+                    </optgroup>
+
+                    <!-- Bachelor Degrees -->
+                    <optgroup label="Bachelor" class="bg-slate-900 text-orange-400">
+                        <option value="BA - English" class="bg-slate-900 text-white">BA - Bachelor of Arts (English Literature)</option>
+                        <option value="BA - Psychology" class="bg-slate-900 text-white">BA - Bachelor of Arts (Psychology)</option>
+                        <option value="BA - Economics" class="bg-slate-900 text-white">BA - Bachelor of Arts (Economics)</option>
+                        <option value="BA - Political Science" class="bg-slate-900 text-white">BA - Bachelor of Arts (Political Science)</option>
+                        <option value="BSc - Computer Science" class="bg-slate-900 text-white">BSc - Bachelor of Science (Computer Science)</option>
+                        <option value="BSc - Mathematics" class="bg-slate-900 text-white">BSc - Bachelor of Science (Mathematics)</option>
+                        <option value="BSc - Physics" class="bg-slate-900 text-white">BSc - Bachelor of Science (Physics)</option>
+                        <option value="BSc - Chemistry" class="bg-slate-900 text-white">BSc - Bachelor of Science (Chemistry)</option>
+                        <option value="BCom - Accounting" class="bg-slate-900 text-white">BCom - Bachelor of Commerce (Accounting & Finance)</option>
+                        <option value="BCom - Banking" class="bg-slate-900 text-white">BCom - Bachelor of Commerce (Banking & Insurance)</option>
+                        <option value="BTech - Computer Science" class="bg-slate-900 text-white">BTech - Bachelor of Technology (Computer Science & Engineering)</option>
+                        <option value="BTech - Mechanical" class="bg-slate-900 text-white">BTech - Bachelor of Technology (Mechanical Engineering)</option>
+                        <option value="BTech - Electrical" class="bg-slate-900 text-white">BTech - Bachelor of Technology (Electrical Engineering)</option>
+                        <option value="BTech - Civil" class="bg-slate-900 text-white">BTech - Bachelor of Technology (Civil Engineering)</option>
+                        <option value="BBA - Marketing" class="bg-slate-900 text-white">BBA - Bachelor of Business Administration (Marketing)</option>
+                        <option value="BBA - Finance" class="bg-slate-900 text-white">BBA - Bachelor of Business Administration (Finance)</option>
+                        <option value="BBA - HR" class="bg-slate-900 text-white">BBA - Bachelor of Business Administration (Human Resources)</option>
+                        <option value="BEd - Education" class="bg-slate-900 text-white">BEd - Bachelor of Education (General / Elementary / Secondary)</option>
+                        <option value="LLB - Corporate Law" class="bg-slate-900 text-white">LLB - Bachelor of Laws (Corporate Law)</option>
+                        <option value="LLB - Criminal Law" class="bg-slate-900 text-white">LLB - Bachelor of Laws (Criminal Law)</option>
+                        <option value="MBBS - Medicine" class="bg-slate-900 text-white">MBBS - Bachelor of Medicine, Bachelor of Surgery (General Medicine & Surgery)</option>
+                    </optgroup>
+
+                    <!-- Master Degrees -->
+                    <optgroup label="Master" class="bg-slate-900 text-orange-400">
+                        <option value="MA - English" class="bg-slate-900 text-white">MA - Master of Arts (English)</option>
+                        <option value="MA - Economics" class="bg-slate-900 text-white">MA - Master of Arts (Economics)</option>
+                        <option value="MA - Psychology" class="bg-slate-900 text-white">MA - Master of Arts (Psychology)</option>
+                        <option value="MSc - Computer Science" class="bg-slate-900 text-white">MSc - Master of Science (Computer Science)</option>
+                        <option value="MSc - Physics" class="bg-slate-900 text-white">MSc - Master of Science (Physics)</option>
+                        <option value="MSc - Biotechnology" class="bg-slate-900 text-white">MSc - Master of Science (Biotechnology)</option>
+                        <option value="MCom - Accounting" class="bg-slate-900 text-white">MCom - Master of Commerce (Accounting & Taxation)</option>
+                        <option value="MTech - AI/ML" class="bg-slate-900 text-white">MTech - Master of Technology (Artificial Intelligence & Machine Learning)</option>
+                        <option value="MTech - VLSI" class="bg-slate-900 text-white">MTech - Master of Technology (VLSI Design / Embedded Systems)</option>
+                        <option value="MTech - Structural" class="bg-slate-900 text-white">MTech - Master of Technology (Structural Engineering)</option>
+                        <option value="MBA - Finance" class="bg-slate-900 text-white">MBA - Master of Business Administration (Finance)</option>
+                        <option value="MBA - Marketing" class="bg-slate-900 text-white">MBA - Master of Business Administration (Marketing)</option>
+                        <option value="MBA - Operations" class="bg-slate-900 text-white">MBA - Master of Business Administration (Operations & Supply Chain)</option>
+                        <option value="MBA - Strategy" class="bg-slate-900 text-white">MBA - Master of Business Administration (Strategic Management)</option>
+                        <option value="MEd - Educational Leadership" class="bg-slate-900 text-white">MEd - Master of Education (Educational Leadership & Administration)</option>
+                        <option value="LLM - International Law" class="bg-slate-900 text-white">LLM - Master of Laws (International Law)</option>
+                        <option value="LLM - Intellectual Property" class="bg-slate-900 text-white">LLM - Master of Laws (Intellectual Property Law)</option>
+                        <option value="MD - Pediatrics" class="bg-slate-900 text-white">MD - Doctor of Medicine (Pediatrics)</option>
+                        <option value="MD - Internal Medicine" class="bg-slate-900 text-white">MD - Doctor of Medicine (Internal Medicine)</option>
+                        <option value="MD - Radiology" class="bg-slate-900 text-white">MD - Doctor of Medicine (Radiology)</option>
+                        <option value="MS - General Surgery" class="bg-slate-900 text-white">MS - Master of Surgery (General Surgery)</option>
+                        <option value="MS - Orthopedics" class="bg-slate-900 text-white">MS - Master of Surgery (Orthopedics)</option>
+                    </optgroup>
+
+                    <!-- Doctorate Degrees -->
+                    <optgroup label="Doctorate" class="bg-slate-900 text-orange-400">
+                        <option value="PhD - Computer Science" class="bg-slate-900 text-white">PhD - Doctor of Philosophy (Computer Science)</option>
+                        <option value="PhD - Biotechnology" class="bg-slate-900 text-white">PhD - Doctor of Philosophy (Biotechnology)</option>
+                        <option value="PhD - Economics" class="bg-slate-900 text-white">PhD - Doctor of Philosophy (Economics)</option>
+                        <option value="EdD - Educational Leadership" class="bg-slate-900 text-white">EdD - Doctor of Education (Educational Leadership)</option>
+                        <option value="DBA - Business Administration" class="bg-slate-900 text-white">DBA - Doctor of Business Administration (Executive Leadership)</option>
+                        <option value="DSc - Computer Science" class="bg-slate-900 text-white">DSc - Doctor of Science (Advanced Computing / Physics)</option>
+                    </optgroup>
+
+                    <!-- Professional Degrees -->
+                    <optgroup label="Professional" class="bg-slate-900 text-orange-400">
+                        <option value="JD - Corporate Law" class="bg-slate-900 text-white">JD - Juris Doctor (Corporate & Commercial Law)</option>
+                        <option value="JD - Litigation" class="bg-slate-900 text-white">JD - Juris Doctor (Constitutional & Civil Litigation)</option>
+                        <option value="MD - Clinical Medicine" class="bg-slate-900 text-white">MD - Medical Doctor (Clinical Practice)</option>
+                        <option value="PharmD - Clinical Pharmacy" class="bg-slate-900 text-white">PharmD - Doctor of Pharmacy (Clinical Pharmacy & Pharmacology)</option>
+                        <option value="DDS - Dentistry" class="bg-slate-900 text-white">DDS - Doctor of Dental Surgery (Orthodontics / General Dentistry)</option>
+                        <option value="DVM - Veterinary Medicine" class="bg-slate-900 text-white">DVM - Doctor of Veterinary Medicine (Small/Large Animal Care)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" onclick="goToResultsPage()" class="w-full mt-2 bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 text-slate-950 font-extrabold p-4 rounded-xl hover:opacity-95 transition shadow-[0_10px_25px_-5px_rgba(249,115,22,0.4)] tracking-wide uppercase text-sm">
+                View Sourcing Results & Specifications
+            </button>
+        </form>
+
+        <!-- Recruiter Agent Result View Container -->
+        <div id="talentResults" class="hidden relative z-10">
+            <div class="flex items-center justify-between mb-6 border-b border-orange-500/20 pb-4">
+                <div>
+                    <span class="text-xs font-bold tracking-[0.2em] text-orange-400 uppercase">Role Specification & Sourcing</span>
+                    <h2 class="text-xl font-extrabold text-white mt-0.5">Profile Analytics & Channels</h2>
+                </div>
+                <button type="button" onclick="goBackToForm()" class="bg-slate-800 text-orange-300 border border-orange-500/30 text-xs font-bold py-2.5 px-4 rounded-xl hover:bg-slate-700 transition">
+                    ← Back
+                </button>
+            </div>
+
+            <div id="profileCard" class="bg-slate-800/80 p-5 rounded-2xl border border-orange-500/30 flex flex-col gap-4 shadow-inner">
+                <p id="resDetails" class="text-sm font-medium text-slate-200 leading-relaxed"></p>
+                <div id="roleSpecs" class="bg-slate-900/60 p-4 rounded-xl border border-orange-500/20 text-xs text-slate-300 leading-relaxed"></div>
+                <div id="suggestionLinks" class="flex flex-col gap-2.5 mt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const roleDatabase = {
+            "Information Technology (IT)": [
+                {name: "Software Engineer / Developer", specs: "Focuses on full-stack architecture, API integration, code refactoring, system optimization, CI/CD pipeline management, and agile delivery."},
+                {name: "Systems Engineer / Senior Systems Engineer", specs: "Specializes in IT infrastructure provisioning, server virtualization, server hardening, patch management, and high availability systems."},
+                {name: "Technology Analyst / Tech Lead", specs: "Bridges technical execution and team direction, code reviews, architectural standards compliance, and technical debt reduction."},
+                {name: "Enterprise / Technology Architect", specs: "Designs enterprise-wide IT blueprints, cloud migration frameworks, microservices scalability, and enterprise security governance."},
+                {name: "Finacle / SAP Consultant", specs: "Implements enterprise modules (SAP FI/CO, MM, SD) or core banking software configurations (Finacle core banking suite), and custom scripting."}
+            ],
+            "Banking & Financial Services": [
+                {name: "Retail Banker / Branch Manager", specs: "Oversees branch operations, customer relationship management, CASA account targets, retail loan origination, and regulatory compliance."},
+                {name: "Corporate / Institutional Banker", specs: "Manages large corporate credit portfolios, syndicated loans, working capital financing, treasury solutions, and structured trade finance."},
+                {name: "Risk Assurance / Internal Auditor", specs: "Assesses internal banking controls, credit risk evaluation models, operational error logs, Basel III/IV capital adequacy, and audit compliance."},
+                {name: "Financial Advisory Analyst", specs: "Builds DCF valuation models, pitch books for equity/debt offerings, portfolio performance analysis, and market risk hedging projections."},
+                {name: "Deals / Transaction Services Consultant", specs: "Executes financial due diligence, synergy evaluations, valuation fairness opinions, and post-merger integration planning."}
+            ],
+            "Investment & Wealth Management": [
+                {name: "Portfolio Manager", specs: "Constructs asset allocation models, executes equity/fixed-income trades, monitors risk-adjusted alpha returns, and manages client trust accounts."},
+                {name: "Equity Research Analyst", specs: "Conducts fundamental stock analysis, builds financial earnings models, tracks industry sector trends, and publishes buy/sell recommendations."},
+                {name: "Wealth Advisor / Private Banker", specs: "Manages high-net-worth individual (HNWI) portfolios, structures estate planning, tax-efficient wealth preservation, and family office advisory."},
+                {name: "Quantitative Analyst (Quant)", specs: "Develops algorithmic trading models, statistical arbitrage strategies, high-frequency execution pipelines, and risk pricing matrices."}
+            ],
+            "Insurance": [
+                {name: "Actuarial Analyst / Actuary", specs: "Calculates mathematical probabilities of risk, life/health mortality tables, property-casualty premium pricing reserves, and solvency capital projections."},
+                {name: "Underwriter (Commercial / Personal Lines)", specs: "Evaluates insurance risk exposures, reviews loss history, structures coverage policy wording, and determines appropriate retention and reinsurance limits."},
+                {name: "Claims Adjuster / Investigator", specs: "Investigates insurance claims validity, assesses damage scale, negotiates settlements, collaborates with legal counsel, and detects fraudulent patterns."},
+                {name: "Risk Control / Loss Prevention Specialist", specs: "Inspects commercial/industrial properties, formulates safety mitigation procedures, reduces workplace hazard exposure, and advises on policy discounts."},
+                {name: "Insurance Broker / Client Executive", specs: "Acts as an intermediary between corporate buyers and insurance carriers, structures bespoke program placements, and manages annual renewals."}
+            ],
+            "Accounting & Auditing": [
+                {name: "Chartered Accountant / CPA", specs: "Manages statutory accounting, financial statement preparation, corporate tax filing, and multi-jurisdictional financial compliance."},
+                {name: "Internal Auditor", specs: "Evaluates internal operational controls, identifies fraud vulnerabilities, tests SOX compliance, and reports directly to the audit committee."},
+                {name: "Forensic Accountant", specs: "Investigates white-collar financial crimes, asset misappropriation, embezzlement tracing, and provides expert courtroom witness testimony."}
+            ],
+            "Consulting": [
+                {name: "Technology Consultant", specs: "Advises enterprise clients on IT strategy, digital transformation roadmaps, enterprise software selection, and legacy modernization."},
+                {name: "Strategy Analyst / Consultant", specs: "Performs market intelligence research, competitive benchmarking, financial modeling, M&A due diligence support, and executive presentation decks."},
+                {name: "Operations Associate / Specialist", specs: "Analyzes business process bottlenecks, workflow automation, operational KPI metrics tracking, supply chain efficiency, and lean implementation."},
+                {name: "Management Consultant", specs: "Leads cross-functional transformation engagements, organizational restructuring, change management strategies, and board-level advisory deliverables."},
+                {name: "Business Analyst / Associate Consultant", specs: "Gathers client requirements, drafts functional specification documents (FSD), coordinates with development squads, and performs UAT testing."}
+            ],
+            "E-commerce & Online Retail": [
+                {name: "E-commerce Category Manager", specs: "Manages digital catalog merchandising, pricing strategies, vendor negotiations, and online sales conversion optimization."},
+                {name: "Conversion Rate Optimization (CRO) Specialist", specs: "Analyzes user funnel drop-offs, runs A/B testing campaigns, improves user checkout journeys, and enhances UI/UX metrics."},
+                {name: "Marketplace Operations Manager", specs: "Oversees multi-vendor merchant onboarding, marketplace policy enforcement, inventory synchronization, and dispute resolution."}
+            ],
+            "Retail & Consumer Goods": [
+                {name: "Retail Store Manager", specs: "Manages brick-and-mortar store P&L, visual merchandising standards, team scheduling, inventory control, and customer experience delivery."},
+                {name: "Supply Chain & Demand Planner", specs: "Forecasts seasonal product demand, manages safety stock buffer levels, coordinates with manufacturing plants, and optimizes warehouse fulfillment."},
+                {name: "Brand Manager", specs: "Drives product positioning, packaging design, consumer insight research, above-the-line marketing campaigns, and brand equity growth."}
+            ],
+            "Manufacturing": [
+                {name: "Plant Production Manager", specs: "Oversees factory floor assembly lines, equipment maintenance schedules, production quota tracking, and labor allocation efficiency."},
+                {name: "Quality Control (QC) Inspector", specs: "Conducts dimensional measurements, material stress testing, defect root-cause analysis, and ISO standard compliance sign-offs."},
+                {name: "Industrial Engineer", specs: "Optimizes plant layout designs, time-motion studies, ergonomic workstation setups, and manufacturing waste reduction initiatives."}
+            ],
+            "Automotive": [
+                {name: "Automotive Design Engineer", specs: "Models vehicle body styling, aerodynamic drag profiles, interior ergonomics, and chassis structural integrity using CAD tools."},
+                {name: "Powertrain / EV Battery Engineer", specs: "Engineers internal combustion engines or lithium-ion battery packs, thermal management systems, and electric motor power inverters."},
+                {name: "Automotive Supply Chain Specialist", specs: "Manages tier-1/tier-2 component supplier schedules, just-in-time (JIT) logistics, and semiconductor inventory buffers."}
+            ],
+            "Healthcare & Hospitals": [
+                {name: "Healthcare Administrator / Hospital Manager", specs: "Manages hospital operations, clinical department budgeting, medical staff credentialing, and patient care quality standards."},
+                {name: "Medical Records & Health Informatics Specialist", specs: "Manages electronic health record (EHR) systems, medical coding accuracy (ICD-10), HIPAA data privacy compliance, and clinical analytics."},
+                {name: "Clinical Research Coordinator", specs: "Oversees clinical trial protocol adherence, patient recruitment, informed consent documentation, and clinical data collection."}
+            ],
+            "Pharmaceuticals & Biotechnology": [
+                {name: "Drug Discovery Scientist", specs: "Conducts molecular assay screening, medicinal chemistry synthesis, target identification, and preclinical laboratory testing."},
+                {name: "Regulatory Affairs Manager", specs: "Prepares drug submission dossiers (NDA/BLA), interfaces with FDA/EMA health authorities, and ensures labeling compliance."},
+                {name: "Bioprocess Validation Engineer", specs: "Validates bioreactor fermentation loops, clean-in-place (CIP) sterilization cycles, and aseptic fill-finish manufacturing lines."}
+            ],
+            "Education & EdTech": [
+                {name: "Instructional Designer", specs: "Designs digital learning curricula, interactive modules, assessment rubrics, and pedagogy frameworks for online platforms."},
+                {name: "EdTech Product Manager", specs: "Manages student learning management systems (LMS), mobile app feature roadmaps, user engagement metrics, and teacher tools."},
+                {name: "Academic Program Director", specs: "Oversees faculty recruitment, course scheduling, accreditation reviews, and student retention strategies."}
+            ],
+            "Telecommunications": [
+                {name: "Network Operations Center (NOC) Engineer", specs: "Monitors core telecom switching systems, optical fiber backbones, 5G cell tower latency, and resolves network outages."},
+                {name: "RF (Radio Frequency) Planning Engineer", specs: "Optimizes cellular signal propagation, antenna tilt parameters, spectrum allocation, and network coverage map modeling."},
+                {name: "Telecom Product Manager", specs: "Launches enterprise fiber-optic data plans, cloud telephony integrations, and roaming agreements."}
+            ],
+            "Media & Entertainment": [
+                {name: "Content Producer / Director", specs: "Manages video/audio production workflows, script supervision, casting, editing timelines, and post-production delivery."},
+                {name: "Digital Streaming Operations Manager", specs: "Manages video-on-demand (VOD) encoding pipelines, content delivery network (CDN) distribution, and metadata management."},
+                {name: "Broadcast Engineer", specs: "Maintains high-definition studio transmission equipment, audio mixing consoles, and live broadcast switcher hardware."}
+            ],
+            "Advertising & Marketing": [
+                {name: "Digital Performance Marketing Manager", specs: "Manages paid search (PPC), social media ad campaigns, budget allocations, ROAS optimization, and attribution tracking."},
+                {name: "Creative Director", specs: "Directs visual design concepts, copywriting tone, brand campaign narratives, and creative agency output quality."},
+                {name: "SEO / Content Marketing Strategist", specs: "Executes organic search ranking optimizations, keyword research, content calendar planning, and authority link building."}
+            ],
+            "Public Relations & Communications": [
+                {name: "PR Account Director", specs: "Manages corporate media relations, press release distribution, crisis communication containment, and journalist networks."},
+                {name: "Corporate Communications Manager", specs: "Drafts internal employee newsletters, executive speeches, investor relations updates, and brand messaging guidelines."}
+            ],
+            "Real Estate & Construction": [
+                {name: "Project Manager / Construction Engineer", specs: "Oversees construction site execution, subcontractor management, architectural blueprint adherence, and OSHA safety compliance."},
+                {name: "Real Estate Development Manager", specs: "Manages land acquisition feasibility, municipal zoning approvals, architectural design reviews, and project financial underwriting."},
+                {name: "Property & Asset Manager", specs: "Manages commercial tenant lease agreements, building maintenance vendor contracts, rent collection, and facility budgeting."}
+            ],
+            "Travel & Tourism": [
+                {name: "Tour Operations Manager", specs: "Designs multi-destination travel itineraries, coordinates hotel/airline allotments, and manages tour guide operations."},
+                {name: "Travel Technology Product Specialist", specs: "Configures Global Distribution Systems (GDS like Amadeus/Sabre), booking engine APIs, and dynamic pricing algorithms."}
+            ],
+            "Hospitality & Hotels": [
+                {name: "Hotel General Manager", specs: "Oversees hotel front office, food & beverage operations, housekeeping standards, revenue management, and guest satisfaction scores."},
+                {name: "Food & Beverage (F&B) Director", specs: "Manages hotel restaurants, banquets, bar inventories, culinary hygiene standards, and banquet event profitability."}
+            ],
+            "Logistics & Supply Chain": [
+                {name: "Supply Chain Operations Manager", specs: "Manages freight forwarding networks, warehouse inventory distribution, customs brokerage, and carrier contract negotiations."},
+                {name: "Fleet & Transport Manager", specs: "Optimizes delivery truck routing schedules, driver compliance logs, vehicle maintenance, and fuel cost efficiency."}
+            ],
+            "Aviation & Aerospace": [
+                {name: "Aerospace Structural Engineer", specs: "Performs finite element analysis (FEA), composite material testing, fuselage load optimization, and structural fatigue life assessment."},
+                {name: "Avionics / Flight Control Systems Engineer", specs: "Designs flight management software, sensor integration, inertial navigation loops, radar hardware, and DO-178C compliance."},
+                {name: "Aerospace Propulsion / Engine Specialist", specs: "Analyzes turbine thermodynamics, combustion chamber fluid dynamics (CFD), fuel injector efficiency, and high-temp alloy performance."}
+            ],
+            "Shipping & Maritime": [
+                {name: "Marine Superintendent / Port Captain", specs: "Oversees vessel seaworthiness, port cargo loading operations, maritime safety regulations (SOLAS/MARPOL), and crew management."},
+                {name: "Chartering Manager", specs: "Negotiates ship charter party agreements, freight spot rates, bunker fuel hedging, and cargo stowage planning."}
+            ],
+            "Energy & Oil & Gas": [
+                {name: "Petroleum / Reservoir Engineer", specs: "Simulates subsurface fluid flow dynamics, wellbore stability, enhanced oil recovery (EOR) techniques, and reserve estimations."},
+                {name: "Energy Asset Health Engineer", specs: "Manages upstream drilling rig maintenance, pipeline corrosion monitoring, and hazardous area safety compliance."}
+            ],
+            "Renewable Energy": [
+                {name: "Solar / Wind Farm Project Engineer", specs: "Designs photovoltaic array layouts or wind turbine micro-siting, grid interconnection studies, and energy yield modeling."},
+                {name: "Energy Storage Systems Specialist", specs: "Engineers utility-scale battery energy storage systems (BESS), inverter controls, and microgrid integration."}
+            ],
+            "Government & Public Administration": [
+                {name: "Public Policy Analyst", specs: "Researches legislative proposals, evaluates socioeconomic policy impacts, drafts briefing memos, and coordinates public stakeholder consultations."},
+                {name: "Government Procurement Officer", specs: "Manages public sector tender bidding processes, vendor contract administration, and statutory procurement compliance."}
+            ],
+            "Legal Services": [
+                {name: "Corporate Attorney / Legal Counsel", specs: "Drafts and negotiates commercial contracts, manages corporate governance, advises on regulatory compliance, and oversees litigation."},
+                {name: "Legal Operations Specialist", specs: "Manages e-discovery document reviews, legal billing software, patent portfolio filings, and outside counsel spend tracking."}
+            ],
+            "Agriculture & Agribusiness": [
+                {name: "Agronomist / Crop Science Specialist", specs: "Advises on soil fertility management, pest control protocols, seed hybrid trials, and sustainable precision farming techniques."},
+                {name: "Agribusiness Supply Chain Manager", specs: "Manages grain storage silos, cold-chain transport for perishable crops, commodity trading logistics, and processing plant intake."}
+            ],
+            "Food & Beverage": [
+                {name: "Food Scientist / Technologist", specs: "Formulates new food products, conducts shelf-life stability testing, nutrient analysis, and sensory evaluation panels."},
+                {name: "Food Safety & Quality Assurance Manager", specs: "Enforces HACCP and ISO 22000 food safety protocols, sanitation audits, and allergen contamination prevention."}
+            ],
+            "Fashion & Apparel": [
+                {name: "Fashion Apparel Designer", specs: "Creates seasonal mood boards, sketches apparel collections, selects fabric textiles, and oversees garment sample prototyping."},
+                {name: "Fashion Merchandiser & Buyer", specs: "Forecasts fashion trends, plans retail assortment budgets, coordinates with offshore manufacturing factories, and analyzes sell-through rates."}
+            ],
+            "Chemicals & Materials": [
+                {name: "Chemical Process Engineer", specs: "Designs petrochemical distillation columns, polymerization reactors, batch chemical synthesis scales, and safety relief systems."},
+                {name: "Materials Scientist", specs: "Develops advanced polymer compounds, nanomaterials, corrosion-resistant coatings, and characterization lab testing."}
+            ],
+            "Digital Services": [
+                {name: "Digital Transformation Consultant", specs: "Guides legacy businesses through cloud adoption, omnichannel customer engagement, robotic process automation (RPA), and workflow digitization."},
+                {name: "Product Operations Manager", specs: "Manages internal tool stacks, user feedback loops, feature release deployment communications, and cross-functional team alignment."}
+            ],
+            "Cybersecurity": [
+                {name: "Cybersecurity Analyst / SOC Specialist", specs: "Monitors network intrusion detection, SIEM log analysis, vulnerability scanning, and incident response containment."},
+                {name: "Penetration Tester / Ethical Hacker", specs: "Simulates adversarial cyberattacks, exploits web/mobile application vulnerabilities, and compiles security remediation reports."},
+                {name: "Information Security Governance, Risk & Compliance (GRC) Specialist", specs: "Manages ISO 27001 frameworks, SOC 2 audits, GDPR/CCPA privacy regulations, and vendor risk assessments."}
+            ],
+            "Data & Artificial Intelligence": [
+                {name: "Machine Learning / AI Engineer", specs: "Builds deep learning neural networks, fine-tunes large language models (LLMs), deploys ML pipelines, and optimizes GPU cluster training."},
+                {name: "Data Scientist", specs: "Develops predictive statistical models, runs exploratory data analyses, builds customer churn algorithms, and writes advanced SQL/Python scripts."},
+                {name: "Data Engineer", specs: "Architects scalable ETL/ELT pipelines, manages data warehouses (Snowflake, BigQuery), and maintains data governance catalogs."}
+            ]
+        };
+
+        function filterJobRoles() {
+            const domain = document.getElementById('industryDomain').value;
+            const roleSelect = document.getElementById('jobRole');
+            
+            roleSelect.innerHTML = '<option value="" class="bg-slate-900">-- Select Job Role --</option>';
+            
+            if (domain && roleDatabase[domain]) {
+                roleDatabase[domain].forEach(role => {
+                    const opt = document.createElement('option');
+                    opt.value = role.name;
+                    opt.textContent = role.name;
+                    opt.className = "bg-slate-900 text-white";
+                    roleSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function toggleIndianOptions() {
+            const country = document.getElementById('countrySelect').value;
+            const stateContainer = document.getElementById('indianStatesContainer');
+            const cityContainer = document.getElementById('indianCitiesContainer');
+            if (country === 'India') {
+                stateContainer.classList.remove('hidden');
+                cityContainer.classList.remove('hidden');
+            } else {
+                stateContainer.classList.add('hidden');
+                cityContainer.classList.add('hidden');
+                document.getElementById('indianStateSelect').value = "";
+                document.getElementById('indianCitySelect').value = "";
+            }
+        }
+
+        function goToResultsPage() {
+            const domain = document.getElementById('industryDomain').value;
+            const role = document.getElementById('jobRole').value;
+            const experience = document.getElementById('experience').value;
+            const country = document.getElementById('countrySelect').value;
+            const state = document.getElementById('indianStateSelect').value;
+            const city = document.getElementById('indianCitySelect').value;
+            const degree = document.getElementById('degree').value;
+
+            if(!domain || !role || !experience || !degree) {
+                alert("Please select Industry Domain, Job Role, Experience Level, and Degree Qualification.");
+                return;
+            }
+
+            const formElement = document.getElementById('recruitmentForm');
+            const resultsDiv = document.getElementById('talentResults');
+            const resDetails = document.getElementById('resDetails');
+            const roleSpecs = document.getElementById('roleSpecs');
+            const suggestionLinks = document.getElementById('suggestionLinks');
+
+            let locationText = "Global";
+            if (country === 'India') {
+                let parts = [];
+                if (city) parts.push(city);
+                if (state) parts.push(state);
+                parts.push('India');
+                locationText = parts.join(', ');
+            } else if (country) {
+                locationText = country;
+            }
+
+            let foundSpec = "Specialized cross-functional execution aligned with international enterprise standards.";
+            if (roleDatabase[domain]) {
+                const targetObj = roleDatabase[domain].find(r => r.name === role);
+                if (targetObj) foundSpec = targetObj.specs;
+            }
+
+            resDetails.innerHTML = `<span class="text-orange-400 font-bold">Domain:</span> ${domain}<br><span class="text-orange-400 font-bold">Target Role:</span> ${role}<br><span class="text-orange-400 font-bold">Experience:</span> ${experience}<br><span class="text-orange-400 font-bold">Qualification:</span> ${degree}<br><span class="text-orange-400 font-bold">Location:</span> ${locationText}`;
+            
+            roleSpecs.innerHTML = `<strong class="text-orange-400 uppercase tracking-wide block mb-1">Role Specifications & Core Responsibilities:</strong>${foundSpec}`;
+
+            let searchQuery = encodeURIComponent(`${role} ${experience} ${degree} ${locationText}`);
+            let industryQuery = encodeURIComponent(`${role} ${domain} specialist`);
+
+            suggestionLinks.innerHTML = `
+                <div class="text-[11px] font-bold text-orange-400 uppercase tracking-widest mt-1">Sourcing Portals:</div>
+                <a href="https://www.linkedin.com/search/results/people/?keywords=${searchQuery}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white text-center py-2.5 px-4 rounded-xl font-bold text-xs hover:bg-blue-700 transition shadow-md">
+                    🔍 Search LinkedIn Network for ${role}
+                </a>
+                <a href="https://resumes.indeed.com/search?q=${industryQuery}&l=${encodeURIComponent(locationText)}" target="_blank" rel="noopener noreferrer" class="bg-teal-600 text-white text-center py-2.5 px-4 rounded-xl font-bold text-xs hover:bg-teal-700 transition shadow-md">
+                    💼 Search Resume Database on Indeed
+                </a>
+            `;
+
+            formElement.classList.add('hidden');
+            resultsDiv.classList.remove('hidden');
+        }
+
+        function goBackToForm() {
+            const formElement = document.getElementById('recruitmentForm');
+            const resultsDiv = document.getElementById('talentResults');
+
+            resultsDiv.classList.add('hidden');
+            formElement.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
